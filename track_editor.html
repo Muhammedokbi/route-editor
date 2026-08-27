@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yarışma Parkuru Editörü</title>
+<link rel="stylesheet" href="track_editor.css">
+</head>
+<body>
+  <div id="toolbar">
+    <span id="title">Yarışma Parkuru 2026 — OVAT</span>
+    <span id="pointCount"></span>
+    <button id="fitBtn">Görünümü Sıfırla</button>
+    <button id="drawBtn">Rota Çiz</button>
+    <button id="undoDrawBtn">Son Noktayı Sil</button>
+    <button id="clearDrawBtn">Rotayı Temizle</button>
+    <button id="exportBtn">Rotayı CSV İndir</button>
+    <button id="duzCizgiBtn">Düz Aralık Ekle</button>
+    <button id="kutuBtn">Kutu Orta Noktası Ekle</button>
+    <button id="deleteBtn">Nokta Sil</button>
+    <button id="deleteSelectedBtn">Seçilenleri Sil (0)</button>
+    <button id="addFromRouteBtn">Rotadan Nokta Ekle</button>
+    <button id="offsideBtn">Ofsayt Çizgisi Çiz</button>
+    <button id="undoOffsideBtn">Son Çizgiyi Sil</button>
+    <button id="clearOffsideBtn">Çizgileri Temizle</button>
+    <button id="exportOffsideBtn">Çizgiyi CSV İndir</button>
+    <label class="hint">Parkur kilitli, düzenlenemez · Rota Çiz açıkken boş yere tıkla: turuncu nokta ekle · Düz Aralık Ekle açıkken 2 nokta tıkla: aradaki düz çizgi konum.py yoğunluğunda (0.5m) noktalarla dolar · Kutu Orta Noktası Ekle açıkken şeridi saracak 4 köşeyi SIRAYLA tıkla: içindeki parkur noktalarının ortalaması (kavisliyse eğri olarak) Rota Çiz'e eklenir · Nokta Sil açıkken turuncu rotadaki noktalara tıkla (kırmızı olur, tekrar tıkla vazgeç), Seçilenleri Sil ile hepsini kaldır · Rotadan Nokta Ekle açıkken görünür bir --rota-- rengindeki noktalara tıkla: o nokta turuncu rotanın sonuna eklenir · Ofsayt Çizgisi Çiz açıkken 2 nokta tıkla: kırmızı çizgi eklenir · Sürükle: kamerayı döndür · Sağ tık sürükle: kaydır · Tekerlek: yakınlaştır</label>
+  </div>
+
+  <div id="scene-container"></div>
+
+  <div id="routesPanel">
+    <div id="routesHeader">
+      <span>Rotalar</span>
+      <div class="routesHeaderBtns">
+        <button id="showAllRoutes">Tümü</button>
+        <button id="hideAllRoutes">Hiçbiri</button>
+      </div>
+    </div>
+    <div id="routesList"></div>
+  </div>
+
+  <div id="linesPanel">
+    <div id="linesHeader">
+      <span>Ofsayt Çizgileri</span>
+      <div class="routesHeaderBtns">
+        <button id="showAllLines">Tümü</button>
+        <button id="hideAllLines">Hiçbiri</button>
+      </div>
+    </div>
+    <div id="linesList"></div>
+  </div>
+
+  <div id="daysPanel">
+    <div id="daysHeader"><span>Gün Kombinasyonları</span></div>
+    <div id="dayTabs"></div>
+    <select id="comboSelect"></select>
+    <div id="pointList"></div>
+    <div id="pointInfo"></div>
+  </div>
+
+  <!-- Hicbir cizim/silme modu ACIK DEGILKEN, herhangi bir rotadaki (turuncu
+       cizilen YA DA yandaki listeden yuklu --rota-- dosyalarindan biri)
+       noktaya tiklayinca burada bilgisi + "Bu Noktayi Sil" cikar. -->
+  <div id="genelNoktaPanel" style="display:none">
+    <div id="genelNoktaBaslik"></div>
+    <div id="genelNoktaKoordlar"></div>
+    <button id="genelNoktaKopyalaBtn">Koordinatı Kopyala</button>
+    <button id="genelNoktaSilBtn">Bu Noktayı Sil</button>
+  </div>
+
+  <script src="track_data.js"></script>
+  <script src="routes_data.js"></script>
+  <script src="lines_data.js"></script>
+  <script src="days_data.js"></script>
+  <script src="track_editor.bundle.js"></script>
+
+  <!-- sunucu.py ile http://localhost uzerinden acildiysa: CSV'ler
+       degisip track_data.js/routes_data.js yeniden uretilince sayfa
+       KENDILIGINDEN yenilenir. file:// ile acilirsa fetch CORS yuzunden
+       calismaz - sessizce yoksayilir, sayfa yine de normal calisir. -->
+  <script>
+    (function () {
+      let oncekiImza = null;
+      async function degisiklikVarMi() {
+        try {
+          const [a, b, c, d] = await Promise.all([
+            fetch('track_data.js', { cache: 'no-store' }).then(r => r.text()),
+            fetch('routes_data.js', { cache: 'no-store' }).then(r => r.text()),
+            fetch('lines_data.js', { cache: 'no-store' }).then(r => r.text()),
+            fetch('days_data.js', { cache: 'no-store' }).then(r => r.text()),
+          ]);
+          const imza = a.length + ':' + b.length + ':' + c.length + ':' + d.length;
+          if (oncekiImza === null) { oncekiImza = imza; return; }
+          if (imza !== oncekiImza) { location.reload(); }
+        } catch (e) {
+          // file:// altinda fetch calismiyor - sunucu.py kullanilmiyorsa
+          // otomatik yenileme devre disi kalir, hata gostermeye gerek yok.
+        }
+      }
+      setInterval(degisiklikVarMi, 2000);
+    })();
+  </script>
+</body>
+</html>

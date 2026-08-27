@@ -1,0 +1,523 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow: hidden;
+}
+
+#toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: #0a0a0a;
+  border-bottom: 1px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  z-index: 10;
+}
+
+#title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+}
+
+#pointCount {
+  font-size: 12px;
+  color: #888;
+}
+
+#toolbar button {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#toolbar button:hover {
+  background: #2a2a2a;
+  border-color: #555;
+}
+
+.hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: #666;
+}
+
+#scene-container {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 44px);
+  background: #000;
+}
+
+#scene-container canvas {
+  display: block;
+}
+
+#routesPanel {
+  position: fixed;
+  top: 56px;
+  left: 16px;
+  width: 210px;
+  max-height: calc(100% - 88px);
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+#routesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.routesHeaderBtns button {
+  background: #1a1a1a;
+  color: #ccc;
+  border: 1px solid #333;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.routesHeaderBtns button:hover {
+  background: #2a2a2a;
+}
+
+#routesList {
+  overflow-y: auto;
+  padding: 6px 8px;
+}
+
+#routesList::-webkit-scrollbar {
+  width: 8px;
+}
+
+#routesList::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.routeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.routeRow:hover {
+  background: #1c1c1c;
+}
+
+.routeRow .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.routeRow .rname {
+  flex: 1;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.routeRow .rcount {
+  color: #666;
+  font-size: 10px;
+}
+
+.routeRow .rsave {
+  flex-shrink: 0;
+  background: #1a1a1a;
+  color: #9fd8a0;
+  border: 1px solid #2f4a2f;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.routeRow .rsave:hover {
+  background: #1f2f1f;
+}
+
+.routeRow .rsave:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.routeRow input[type="checkbox"] {
+  accent-color: #3ba7ff;
+}
+
+#drawBtn.active {
+  background: #ff8c1a;
+  border-color: #ff8c1a;
+  color: #000;
+  font-weight: 600;
+}
+
+#drawBtn.active:hover {
+  background: #ffa040;
+}
+
+#duzCizgiBtn.active {
+  background: #ff8c1a;
+  border-color: #ff8c1a;
+  color: #000;
+  font-weight: 600;
+}
+
+#duzCizgiBtn.active:hover {
+  background: #ffa040;
+}
+
+#kutuBtn.active {
+  background: #3ba7ff;
+  border-color: #3ba7ff;
+  color: #000;
+  font-weight: 600;
+}
+
+#kutuBtn.active:hover {
+  background: #5fb8ff;
+}
+
+#offsideBtn.active {
+  background: #ff2b2b;
+  border-color: #ff2b2b;
+  color: #fff;
+  font-weight: 600;
+}
+
+#offsideBtn.active:hover {
+  background: #ff5252;
+}
+
+#deleteBtn.active {
+  background: #ff3b3b;
+  border-color: #ff3b3b;
+  color: #fff;
+  font-weight: 600;
+}
+
+#deleteBtn.active:hover {
+  background: #ff6060;
+}
+
+#addFromRouteBtn.active {
+  background: #2be36b;
+  border-color: #2be36b;
+  color: #000;
+  font-weight: 600;
+}
+
+#addFromRouteBtn.active:hover {
+  background: #4ff08a;
+}
+
+#linesPanel {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  width: 210px;
+  max-height: calc(100% - 88px);
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+}
+
+#linesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#linesList {
+  overflow-y: auto;
+  padding: 6px 8px;
+}
+
+#linesList::-webkit-scrollbar {
+  width: 8px;
+}
+
+#linesList::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.lineRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.lineRow:hover {
+  background: #1c1c1c;
+}
+
+.lineRow .swatch {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: #ff2b2b;
+}
+
+.lineRow .rname {
+  flex: 1;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lineRow .rcount {
+  color: #666;
+  font-size: 10px;
+}
+
+.lineRow input[type="checkbox"] {
+  accent-color: #ff2b2b;
+}
+
+#daysPanel {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  max-height: 46vh;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#daysHeader {
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a2a2a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#dayTabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.dayTab {
+  flex: 1;
+  background: #1a1a1a;
+  color: #ccc;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dayTab:hover {
+  background: #2a2a2a;
+}
+
+.dayTab.active {
+  background: #3ba7ff;
+  border-color: #3ba7ff;
+  color: #000;
+  font-weight: 600;
+}
+
+#comboSelect {
+  margin: 8px 12px;
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+#pointList {
+  overflow-y: auto;
+  padding: 4px 8px;
+  max-height: 160px;
+}
+
+#pointList::-webkit-scrollbar {
+  width: 8px;
+}
+
+#pointList::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.pointRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.pointRow:hover {
+  background: #1c1c1c;
+}
+
+.pointRow.selected {
+  background: #24344a;
+}
+
+.pointRow .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pointRow .rname {
+  flex: 1;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#pointInfo {
+  padding: 8px 12px 12px;
+  border-top: 1px solid #2a2a2a;
+  font-size: 12px;
+  color: #ccc;
+  min-height: 20px;
+}
+
+.pointInfoBaslik {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.pointInfoKoordlar {
+  color: #999;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+
+#pointInfo button {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+#pointInfo button:hover {
+  background: #2a2a2a;
+}
+
+#genelNoktaPanel {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  width: 260px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  padding: 10px 12px 12px;
+  font-size: 12px;
+}
+
+#genelNoktaBaslik {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+#genelNoktaKoordlar {
+  color: #999;
+  margin-bottom: 8px;
+  word-break: break-word;
+}
+
+#genelNoktaPanel button {
+  background: #1a1a1a;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+#genelNoktaPanel button:hover {
+  background: #2a2a2a;
+}
+
+#genelNoktaSilBtn {
+  border-color: #ff3b3b !important;
+  color: #ff8080 !important;
+}
+
+#genelNoktaSilBtn:hover {
+  background: #3a1414 !important;
+}
